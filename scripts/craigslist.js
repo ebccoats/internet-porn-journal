@@ -69,6 +69,7 @@ const selectTarget = document.getElementById("select-target");
 selectTarget.addEventListener('mouseup', () => {
     const highlightedText = window.getSelection();
     if (highlightedText) {
+        console.log(highlightedText);
         selectDisplay.innerHTML = highlightedText;
         displaySelect.innerHTML = highlightedText;
     }
@@ -89,5 +90,6 @@ function receiveMessage(event) {
     const receivedData = event.data;
     parentDisplay.innerHTML = receivedData;
 }
+
 
 window.addEventListener("message", receiveMessage, false);
